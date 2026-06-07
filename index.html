@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3486307404832528"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>TaxVector India – Income Tax Calculator FY 2024-25 (AY 2025-26)</title>
+  <meta name="description" content="Free online Income Tax Calculator for India – FY 2024-25 (AY 2025-26). Compare Old vs New Regime, get tax saving suggestions.">
+  <meta name="keywords" content="income tax calculator india, old vs new regime, tax saving, fy 2024-25">
+  <meta name="author" content="TaxVector India">
+  <meta name="robots" content="index, follow">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      background: #0a0a14;
+      font-family: 'DM Mono', 'Courier New', monospace;
+      color: #e2e8f0;
+    }
+
+    /* main wrapper styles (matching original inline S.wrap) */
+    .tax-wrap {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a0a14 0%, #111827 50%, #0d1117 100%);
+      font-family: inherit;
+      color: #e2e8f0;
+      padding: 0;
+    }
+
+    /* header */
+    .tax-header {
+      background: linear-gradient(90deg, #1a1f35 0%, #0f172a 100%);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #38bdf8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .badge {
+      background: rgba(56,189,248,0.12);
+      border: 1px solid #38bdf8;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 10px;
+      color: #38bdf8;
+      letter-spacing: 2px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    /* step bar */
+    .step-bar {
+      display: flex;
+      gap: 0;
+      margin-bottom: 36px;
+    }
+    .step-item {
+      flex: 1;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .step-active {
+      background: rgba(56,189,248,0.08);
+      border-bottom: 2px solid #7dd3fc;
+      color: #bae6fd;
+    }
+    .step-done {
+      background: rgba(56,189,248,0.15);
+      border-bottom: 2px solid #38bdf8;
+      color: #38bdf8;
+      cursor: pointer;
+    }
+    .step-inactive {
+      background: rgba(255,255,255,0.02);
+      border-bottom: 2px solid #1e293b;
+      color: #475569;
+    }
+    /* cards */
+    .card {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .section-title {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .label {
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .input, .select {
+      width: 100%;
+      background: rgba(30,41,59,0.8);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    .input:focus, .select:focus {
+      border-color: #38bdf8;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .btn {
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #0a0a14;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .btn-secondary {
+      padding: 12px 24px;
+      background: rgba(30,41,59,0.8);
+      border: 1px solid #334155;
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .regime-card {
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      padding: 18px;
+      background: rgba(15,23,42,0.6);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .regime-card.active {
+      border-color: #38bdf8;
+      background: rgba(56,189,248,0.08);
+    }
+    .metric-card {
+      background: rgba(15,23,42,0.6);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .metric-highlight {
+      background: rgba(56,189,248,0.1);
+      border-color: #38bdf8;
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .row-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #0f172a;
+    }
+    .pill {
+      background: #94a3b822;
+      border: 1px solid #94a3b8;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 10px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-left: 8px;
+    }
+    .tip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 10px;
+      color: #94a3b8;
+      width: 200px;
+      z-index: 10;
+      line-height: 1.5;
+    }
+    .alert-good {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      background: rgba(34,197,94,0.08);
+      border: 1px solid #16a34a;
+      color: #86efac;
+      font-size: 12px;
+    }
+    .sugg-box {
+      background: rgba(251,191,36,0.06);
+      border: 1px solid #78350f;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #fbbf24;
+      line-height: 1.7;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid #1e293b;
+      color: #475569;
+    }
+    .tab-active {
+      background: rgba(56,189,248,0.15);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    .position-relative {
+      position: relative;
+    }
+    .warning-text {
+      font-size: 10px;
+      color: #ef4444;
+      margin-top: 3px;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    hr {
+      border-color: #1e293b;
+      margin: 8px 0;
+    }
+    .text-accent {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+<div class="tax-wrap">
+  <div class="tax-header">
+    <div>
+      <div class="logo">⬡ TaxVector India</div>
+      <div style="font-size: 10px; color: #475569; margin-top: 3px; letter-spacing: 1px;">Personal Income Tax Calculator · AY 2025–26</div>
+    </div>
+    <div class="badge">FY 2024–25</div>
+  </div>
+  <div class="container" id="appContainer">
+    <!-- dynamic content will be rendered here -->
+  </div>
+</div>
+
+<script>
+  // ---------- TAX SLABS (exactly as original) ----------
+  const OLD_SLABS = [
+    { min: 0, max: 250000, rate: 0 },
+    { min: 250000, max: 500000, rate: 5 },
+    { min: 500000, max: 1000000, rate: 20 },
+    { min: 1000000, max: Infinity, rate: 30 },
+  ];
+  const OLD_SLABS_SENIOR = [
+    { min: 0, max: 300000, rate: 0 },
+    { min: 300000, max: 500000, rate: 5 },
+    { min: 500000, max: 1000000, rate: 20 },
+    { min: 1000000, max: Infinity, rate: 30 },
+  ];
+  const OLD_SLABS_SUPER_SENIOR = [
+    { min: 0, max: 500000, rate: 0 },
+    { min: 500000, max: 1000000, rate: 20 },
+    { min: 1000000, max: Infinity, rate: 30 },
+  ];
+  const NEW_SLABS_2425 = [
+    { min: 0, max: 300000, rate: 0 },
+    { min: 300000, max: 700000, rate: 5 },
+    { min: 700000, max: 1000000, rate: 10 },
+    { min: 1000000, max: 1200000, rate: 15 },
+    { min: 1200000, max: 1500000, rate: 20 },
+    { min: 1500000, max: Infinity, rate: 30 },
+  ];
+
+  const DEDUCTION_FIELDS = [
+    { key: "epf", label: "EPF / PPF / LIC (80C)", max: 150000, tip: "Max ₹1.5L under 80C" },
+    { key: "nps", label: "NPS Employee (80CCD1B)", max: 50000, tip: "Extra ₹50K beyond 80C" },
+    { key: "hra", label: "HRA Exempt", max: null, tip: "Calculated separately; enter exempted amount" },
+    { key: "medIns", label: "Medical Insurance (80D)", max: 75000, tip: "₹25K self + ₹50K parents (senior)" },
+    { key: "homeLoan", label: "Home Loan Interest (24b)", max: 200000, tip: "Max ₹2L for self-occupied" },
+    { key: "homeLoanPrincipal", label: "Home Loan Principal (80C)", max: 150000, tip: "Counted within 80C limit" },
+    { key: "edLoan", label: "Education Loan Interest (80E)", max: null, tip: "No upper limit" },
+    { key: "donation", label: "Donations (80G)", max: null, tip: "50%–100% depending on org" },
+    { key: "savingsInt", label: "Savings Interest (80TTA)", max: 10000, tip: "Max ₹10K (non-senior)" },
+    { key: "stdDeduction", label: "Standard Deduction", max: 50000, tip: "₹50K for salaried (Old Regime)", readOnly: true },
+  ];
+
+  // Helper functions
+  function calcTax(income, slabs) {
+    let tax = 0;
+    for (const s of slabs) {
+      if (income <= s.min) break;
+      const taxable = Math.min(income, s.max) - s.min;
+      tax += (taxable * s.rate) / 100;
+    }
+    return tax;
+  }
+  function surcharge(tax, income, regime) {
+    if (income <= 5000000) return 0;
+    if (income <= 10000000) return tax * 0.1;
+    if (income <= 20000000) return tax * 0.15;
+    if (income <= 50000000) return tax * 0.25;
+    return tax * (regime === "new" ? 0.25 : 0.37);
+  }
+  function healthEdCess(tax) { return tax * 0.04; }
+  function rebate87A(income, tax, regime) {
+    if (regime === "old" && income <= 500000) return Math.min(tax, 12500);
+    if (regime === "new" && income <= 700000) return Math.min(tax, 25000);
+    return 0;
+  }
+  function fmt(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  function pct(part, total) { if (!total) return "0.0"; return ((part / total) * 100).toFixed(1); }
+
+  // compute function identical logic
+  function compute(r, state) {
+    const gross = parseFloat(state.grossSalary || 0) + parseFloat(state.businessIncome || 0) + parseFloat(state.otherIncome || 0);
+    const stcg = parseFloat(state.capitalGains.stcg || 0);
+    const ltcg = parseFloat(state.capitalGains.ltcg || 0);
+
+    let totalDed = 0;
+    if (r === "old") {
+      const c80 = Math.min(
+        (parseFloat(state.deductions.epf || 0)) + (parseFloat(state.deductions.homeLoanPrincipal || 0)),
+        150000
+      );
+      totalDed =
+        c80 +
+        Math.min(parseFloat(state.deductions.nps || 0), 50000) +
+        parseFloat(state.deductions.hra || 0) +
+        Math.min(parseFloat(state.deductions.medIns || 0), 75000) +
+        Math.min(parseFloat(state.deductions.homeLoan || 0), 200000) +
+        parseFloat(state.deductions.edLoan || 0) +
+        parseFloat(state.deductions.donation || 0) * 0.5 +
+        Math.min(parseFloat(state.deductions.savingsInt || 0), state.ageGroup === "senior" ? 50000 : 10000) +
+        Math.min(parseFloat(state.deductions.stdDeduction || 0), 50000);
+    }
+    const taxableNormal = Math.max(0, gross - totalDed);
+    const slabs = (() => {
+      if (r === "new") return NEW_SLABS_2425;
+      if (state.ageGroup === "super_senior") return OLD_SLABS_SUPER_SENIOR;
+      if (state.ageGroup === "senior") return OLD_SLABS_SENIOR;
+      return OLD_SLABS;
+    })();
+    let baseTax = calcTax(taxableNormal, slabs);
+    const stcgTax = stcg * 0.15;
+    const ltcgTax = Math.max(0, ltcg - 100000) * 0.1;
+    const totalIncome = taxableNormal + stcg + ltcg;
+    const reb = rebate87A(r === "old" ? taxableNormal : taxableNormal, baseTax, r);
+    const taxAfterRebate = Math.max(0, baseTax - reb);
+    const sur = surcharge(taxAfterRebate + stcgTax + ltcgTax, totalIncome, r);
+    const cess = healthEdCess(taxAfterRebate + stcgTax + ltcgTax + sur);
+    const total = taxAfterRebate + stcgTax + ltcgTax + sur + cess;
+    return {
+      gross, totalDed, taxableNormal, baseTax, reb, taxAfterRebate,
+      stcgTax, ltcgTax, sur, cess, total,
+      effectiveRate: gross > 0 ? (total / gross) * 100 : 0,
+      monthlyTDS: total / 12,
+    };
+  }
+
+  // ---------- Global state ----------
+  let state = {
+    step: 1,
+    regime: "compare",
+    ageGroup: "below60",
+    incomeType: "salary",
+    grossSalary: "",
+    businessIncome: "",
+    otherIncome: "",
+    capitalGains: { stcg: "", ltcg: "" },
+    deductions: { stdDeduction: 50000 },
+    result: null,
+    activeTab: "summary",
+    showTip: null
+  };
+
+  function updateDeduction(key, value) {
+    state.deductions[key] = value;
+    if (key === "stdDeduction" && state.incomeType !== "salary") state.deductions.stdDeduction = 0;
+    render();
+  }
+
+  function setNested(prop, sub, val) {
+    if (sub !== undefined) state[prop][sub] = val;
+    else state[prop] = val;
+    render();
+  }
+
+  function computeResults() {
+    const oldRes = compute("old", state);
+    const newRes = compute("new", state);
+    state.result = { old: oldRes, new: newRes };
+    state.step = 3;
+    render();
+  }
+
+  function getSlabBreakdown(regimeKey) {
+    const income = regimeKey === "old" ? state.result.old.taxableNormal : state.result.new.taxableNormal;
+    let slabs;
+    if (regimeKey === "new") slabs = NEW_SLABS_2425;
+    else {
+      if (state.ageGroup === "super_senior") slabs = OLD_SLABS_SUPER_SENIOR;
+      else if (state.ageGroup === "senior") slabs = OLD_SLABS_SENIOR;
+      else slabs = OLD_SLABS;
+    }
+    return slabs.map(s => {
+      if (income <= s.min) return null;
+      const taxable = Math.min(income, s.max === Infinity ? income : s.max) - s.min;
+      const tax = (taxable * s.rate) / 100;
+      return { min: s.min, max: s.max, rate: s.rate, tax };
+    }).filter(Boolean);
+  }
+
+  function getSuggestions() {
+    if (!state.result) return [];
+    const sug = [];
+    const o = state.result.old;
+    const n = state.result.new;
+    const savings = o.total - n.total;
+    if (savings > 0) sug.push(`✦ Old Regime saves you ${fmt(Math.abs(savings))} — claim all deductions.`);
+    else if (savings < 0) sug.push(`✦ New Regime saves you ${fmt(Math.abs(savings))} — simpler filing, lower rate.`);
+    else sug.push(`✦ Both regimes give same tax.`);
+    const ded80c = (parseFloat(state.deductions.epf || 0) + parseFloat(state.deductions.homeLoanPrincipal || 0));
+    if (state.regime !== "new" && ded80c < 150000) sug.push(`✦ You have ₹${(150000 - ded80c).toLocaleString("en-IN")} unused 80C room. Consider ELSS, PPF, or NPS.`);
+    if (!state.deductions.nps || parseFloat(state.deductions.nps) === 0) sug.push("✦ NPS 80CCD(1B) gives additional ₹50,000 deduction — highly recommended.");
+    if (!state.deductions.medIns || parseFloat(state.deductions.medIns) === 0) sug.push("✦ Health insurance under 80D up to ₹75K is unclaimed.");
+    if (o.taxableNormal > 500000 && o.taxableNormal < 550000) sug.push("✦ You're slightly above ₹5L taxable. Marginal relief or additional 80C investment can bring you below and trigger full 87A rebate.");
+    if (n.taxableNormal > 700000 && n.taxableNormal < 750000) sug.push("✦ In New Regime, taxable income just above ₹7L loses the full 87A rebate. Consider reducing income by ₹" + Math.round(n.taxableNormal - 700000).toLocaleString("en-IN") + " if possible.");
+    return sug;
+  }
+
+  // ----- render UI (full) -----
+  function render() {
+    const container = document.getElementById("appContainer");
+    if (!container) return;
+
+    // step bar
+    const stepBar = `
+      <div class="step-bar">
+        ${["Profile", "Income & Deductions", "Tax Report"].map((s, i) => `
+          <div class="step-item ${state.step === i+1 ? 'step-active' : (state.step > i+1 ? 'step-done' : 'step-inactive')}" data-step="${i+1}">
+            <span style="font-size:14px; display:block; margin-bottom:2px;">${state.step > i+1 ? "✓" : i+1}</span>
+            ${s}
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    let content = "";
+    if (state.step === 1) {
+      content = `
+        <div class="card">
+          <div class="section-title">Taxpayer Profile</div>
+          <div class="grid3">
+            <div><label class="label">Age Group</label><select class="select" id="ageGroup">${["below60","senior","super_senior"].map(ag => `<option value="${ag}" ${state.ageGroup===ag ? 'selected':''}>${ag==='below60'?'Below 60 (General)':ag==='senior'?'Senior (60–79)':'Super Senior (80+)'}</option>`).join('')}</select></div>
+            <div><label class="label">Income Source</label><select class="select" id="incomeType">${["salary","business","both"].map(it => `<option value="${it}" ${state.incomeType===it?'selected':''}>${it==='salary'?'Salaried Employee':it==='business'?'Business / Freelance':'Both (Salary + Business)'}</option>`).join('')}</select></div>
+            <div><label class="label">Assessment Year</label><select class="select" id="fyYear"><option value="2024-25" selected>AY 2025–26 (FY 2024–25)</option></select></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Choose Tax Regime</div>
+          <div class="grid3">
+            ${[
+              {val:"old", title:"Old Regime", desc:"Deductions & exemptions allowed. Better if 80C, HRA, home loan claimed."},
+              {val:"new", title:"New Regime", desc:"Lower slab rates. No most deductions. Default from FY 2024–25."},
+              {val:"compare", title:"Compare Both", desc:"Calculate under both regimes and pick the most beneficial."}
+            ].map(r => `<div class="regime-card ${state.regime===r.val ? 'active' : ''}" data-regime="${r.val}"><div style="font-size:12px; font-weight:700; margin-bottom:8px;">${state.regime===r.val ? '◉ ' : '○ '}${r.title}</div><div style="font-size:10px; color:#64748b;">${r.desc}</div></div>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end;"><button class="btn btn-primary" id="nextStep2">Next → Income Details</button></div>
+      `;
+    } 
+    else if (state.step === 2) {
+      const showOldDeductions = (state.regime === "old" || state.regime === "compare");
+      const deductionRowsHtml = DEDUCTION_FIELDS.map(f => `
+        <div class="position-relative" style="margin-bottom:14px;">
+          <label class="label">${f.label} ${f.max ? `(max ${fmt(f.max)})` : ''}<span style="margin-left:8px; cursor:help; color:#38bdf8; font-size:11px;" data-tip-key="${f.key}">ⓘ</span></label>
+          <input type="number" class="input" data-dedkey="${f.key}" value="${state.deductions[f.key] || ''}" ${f.readOnly ? 'readonly' : ''} placeholder="${f.readOnly ? fmt(f.max||0) : '0'}">
+          ${(f.max && (parseFloat(state.deductions[f.key]||0) > f.max)) ? `<div class="warning-text">⚠ Exceeds limit — will be capped at ${fmt(f.max)}</div>` : ''}
+        </div>
+      `).join('');
+      content = `
+        <div class="card">
+          <div class="section-title">Income Details</div>
+          <div class="grid2">
+            ${(state.incomeType === "salary" || state.incomeType === "both") ? `<div><label class="label">Gross Salary / CTC (Annual) ₹</label><input type="number" class="input" id="grossSalary" value="${state.grossSalary}" placeholder="e.g. 1200000"></div>` : ''}
+            ${(state.incomeType === "business" || state.incomeType === "both") ? `<div><label class="label">Business / Professional Income ₹</label><input type="number" class="input" id="businessIncome" value="${state.businessIncome}" placeholder="Net profit after expenses"></div>` : ''}
+            <div><label class="label">Other Income (Rent / FD Interest / etc.) ₹</label><input type="number" class="input" id="otherIncome" value="${state.otherIncome}" placeholder="0"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Capital Gains (if any)</div>
+          <div class="grid2">
+            <div><label class="label">Short-Term Capital Gains (STCG) ₹ <span style="color:#475569;">(taxed @15%)</span></label><input type="number" class="input" id="stcg" value="${state.capitalGains.stcg}" placeholder="0"></div>
+            <div><label class="label">Long-Term Capital Gains (LTCG) ₹ <span style="color:#475569;">(>₹1L taxed @10%)</span></label><input type="number" class="input" id="ltcg" value="${state.capitalGains.ltcg}" placeholder="0"></div>
+          </div>
+        </div>
+        ${showOldDeductions ? `<div class="card"><div class="section-title">Deductions (Old Regime)</div><div class="grid2">${deductionRowsHtml}</div></div>` : ''}
+        <div style="display:flex; justify-content:space-between;"><button class="btn btn-secondary" id="backStep1">← Back</button><button class="btn btn-primary" id="calculateTax">Calculate Tax →</button></div>
+      `;
+    } 
+    else if (state.step === 3 && state.result) {
+      const bestRegime = state.result.old.total <= state.result.new.total ? "old" : "new";
+      const savings = state.result.old.total - state.result.new.total;
+      const sugs = getSuggestions();
+      const summaryHtml = `
+        <div class="grid3" style="margin-bottom:20px;">
+          <div class="metric-card metric-highlight"><div class="metric-val">${fmt(state.result[bestRegime].total)}</div><div class="metric-label">Best Tax Liability</div></div>
+          <div class="metric-card"><div class="metric-val" style="color:${savings>0?'#22c55e':'#38bdf8'}">${fmt(Math.abs(savings))}</div><div class="metric-label">${savings>0?'Saved (Old)':savings<0?'Saved (New)':'No Difference'}</div></div>
+          <div class="metric-card"><div class="metric-val" style="font-size:20px;">${state.result[bestRegime].effectiveRate.toFixed(2)}%</div><div class="metric-label">Effective Tax Rate</div></div>
+        </div>
+        <div class="alert-good">✦ RECOMMENDATION: <strong>${bestRegime === "old" ? "OLD REGIME" : "NEW REGIME"}</strong> is more beneficial for you. ${bestRegime === "new" ? "New Regime is the default from FY 2024–25." : "File Form 10-IEA before due date to opt for Old Regime."}</div>
+        <div class="tab-bar">
+          ${["summary","breakdown","suggestions"].map(t => `<div class="tab ${state.activeTab===t?'tab-active':''}" data-tab="${t}">${t==='summary'?'📊 Summary':t==='breakdown'?'📋 Slab Breakdown':'💡 Suggestions'}</div>`).join('')}
+        </div>
+      `;
+      let dynamicContent = "";
+      if (state.activeTab === "summary") {
+        dynamicContent = `<div class="grid2">${["old","new"].map(r => {
+          const res = state.result[r];
+          const color = r==="old"?"#f59e0b":"#38bdf8";
+          return `<div class="card" style="border-color:${color}44"><div class="section-title" style="color:${color}">${r.toUpperCase()} REGIME</div>
+            <div class="row-flex"><span>Gross Income</span><span>${fmt(res.gross)}</span></div>
+            ${r==="old"?`<div class="row-flex"><span>Total Deductions</span><span style="color:#22c55e">- ${fmt(res.totalDed)}</span></div>`:''}
+            <div class="row-flex"><span>Taxable Income</span><span style="color:#f59e0b">${fmt(res.taxableNormal)}</span></div>
+            <div class="row-flex"><span>Income Tax</span><span style="color:#f87171">${fmt(res.baseTax)}</span></div>
+            ${res.reb>0?`<div class="row-flex"><span>Rebate u/s 87A</span><span style="color:#22c55e">- ${fmt(res.reb)}</span></div>`:''}
+            ${res.stcgTax>0?`<div class="row-flex"><span>STCG Tax (15%)</span><span>${fmt(res.stcgTax)}</span></div>`:''}
+            ${res.ltcgTax>0?`<div class="row-flex"><span>LTCG Tax (10%)</span><span>${fmt(res.ltcgTax)}</span></div>`:''}
+            ${res.sur>0?`<div class="row-flex"><span>Surcharge</span><span>${fmt(res.sur)}</span></div>`:''}
+            <div class="row-flex"><span>Health & Edu Cess (4%)</span><span>${fmt(res.cess)}</span></div>
+            <div class="row-flex" style="border-bottom:none; padding-top:14px;"><strong>Total Tax Liability</strong><strong style="color:${color}; font-size:18px;">${fmt(res.total)}</strong></div>
+            <div style="display:flex; gap:12px; margin-top:16px;"><div class="metric-card" style="padding:12px"><div style="font-size:18px; color:${color}">${res.effectiveRate.toFixed(2)}%</div><div class="metric-label">Effective Rate</div></div><div class="metric-card" style="padding:12px"><div style="font-size:18px; color:${color}">${fmt(res.monthlyTDS)}</div><div class="metric-label">Monthly TDS</div></div></div>
+          </div>`}).join('')}</div>`;
+      } else if (state.activeTab === "breakdown") {
+        dynamicContent = `<div class="grid2">${["old","new"].map(r => {
+          const breakd = getSlabBreakdown(r);
+          const taxableIncome = r==="old"?state.result.old.taxableNormal:state.result.new.taxableNormal;
+          return `<div class="card"><div class="section-title" style="color:${r==="old"?"#f59e0b":"#38bdf8"}">${r.toUpperCase()} REGIME — SLAB TAX</div><div style="font-size:11px;color:#64748b;margin-bottom:12px;">Taxable Income: ${fmt(taxableIncome)}</div>${breakd.map(s => `<div class="row-flex"><span>${fmt(s.min)} – ${s.max===Infinity?"Above":fmt(s.max)}<span class="pill">${s.rate}%</span></span><span>${fmt(s.tax)}</span></div>`).join('')}<div class="row-flex" style="border-bottom:none; margin-top:10px;"><strong>Slab Tax Total</strong><strong style="color:${r==="old"?"#f59e0b":"#38bdf8"}">${fmt(r==="old"?state.result.old.baseTax:state.result.new.baseTax)}</strong></div></div>`}).join('')}</div>`;
+      } else {
+        dynamicContent = `<div class="card"><div class="section-title">AI Tax Saving Suggestions</div>${sugs.map(s => `<div class="sugg-box">${s}</div>`).join('')}<div style="margin-top:20px;padding:16px;background:rgba(30,41,59,0.6);border-radius:8px;"><div class="section-title" style="margin-bottom:12px;">ITR Form Guide</div><div style="font-size:11px;color:#94a3b8;line-height:2;">${state.incomeType==="salary"?"→ ITR-1 (SAHAJ) — Salary + one house property + other sources up to ₹50L":state.incomeType==="business"?"→ ITR-3 or ITR-4 (SUGAM) — Business / Profession income":"→ ITR-3 — Salary + Business income"}${(parseFloat(state.capitalGains.stcg||0)+parseFloat(state.capitalGains.ltcg||0))>0?"\n→ Capital Gains present — use ITR-2 or ITR-3":""}<br>→ Due Date: 31 July 2025 (non-audit) | 31 Oct 2025 (audit)<br>→ Advance Tax: Pay quarterly if liability &gt; ₹10,000</div></div></div>`;
+      }
+      content = summaryHtml + dynamicContent + `<div class="flex-between"><button class="btn btn-secondary" id="reviseInputs">← Revise Inputs</button><button class="btn btn-secondary" id="newCalc">↺ New Calculation</button></div><div style="margin-top:24px; padding:14px; background:rgba(15,23,42,0.5); border-radius:8px; font-size:10px; color:#334155;">DISCLAIMER: This calculator is for indicative purposes based on FY 2024–25 tax laws. Consult a qualified CA or tax advisor before filing. Capital gains rules for FY 2024–25 post-Budget 2024 amendments (STCG 20%, LTCG 12.5% for post-23-Jul-2024 transactions) may vary.</div>`;
+    }
+
+    container.innerHTML = stepBar + content;
+    attachEvents();
+  }
+
+  function attachEvents() {
+    if (state.step === 1) {
+      document.getElementById("ageGroup")?.addEventListener("change", e => { state.ageGroup = e.target.value; render(); });
+      document.getElementById("incomeType")?.addEventListener("change", e => { state.incomeType = e.target.value; if(state.incomeType !== "salary") state.deductions.stdDeduction = 0; else state.deductions.stdDeduction = 50000; render(); });
+      document.querySelectorAll(".regime-card").forEach(card => {
+        card.addEventListener("click", e => { const regime = card.getAttribute("data-regime"); if(regime) state.regime = regime; render(); });
+      });
+      document.getElementById("nextStep2")?.addEventListener("click", () => { state.step = 2; render(); });
+    } else if (state.step === 2) {
+      document.getElementById("grossSalary")?.addEventListener("input", e => state.grossSalary = e.target.value);
+      document.getElementById("businessIncome")?.addEventListener("input", e => state.businessIncome = e.target.value);
+      document.getElementById("otherIncome")?.addEventListener("input", e => state.otherIncome = e.target.value);
+      document.getElementById("stcg")?.addEventListener("input", e => state.capitalGains.stcg = e.target.value);
+      document.getElementById("ltcg")?.addEventListener("input", e => state.capitalGains.ltcg = e.target.value);
+      document.querySelectorAll("[data-dedkey]").forEach(inp => {
+        inp.addEventListener("input", e => updateDeduction(inp.getAttribute("data-dedkey"), e.target.value));
+      });
+      document.querySelectorAll("[data-tip-key]").forEach(el => {
+        el.addEventListener("mouseenter", e => { state.showTip = el.getAttribute("data-tip-key"); render(); });
+        el.addEventListener("mouseleave", e => { state.showTip = null; render(); });
+      });
+      document.getElementById("backStep1")?.addEventListener("click", () => { state.step = 1; render(); });
+      document.getElementById("calculateTax")?.addEventListener("click", () => computeResults());
+    } else if (state.step === 3 && state.result) {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", e => { state.activeTab = tab.getAttribute("data-tab"); render(); });
+      });
+      document.getElementById("reviseInputs")?.addEventListener("click", () => { state.step = 2; render(); });
+      document.getElementById("newCalc")?.addEventListener("click", () => { state = { ...state, step:1, result:null, deductions:{stdDeduction: state.incomeType==="salary"?50000:0}, grossSalary:"", businessIncome:"", otherIncome:"", capitalGains:{stcg:"",ltcg:""} }; render(); });
+    }
+    if (state.showTip) {
+      const tipEl = document.querySelector(`[data-tip-key="${state.showTip}"]`);
+      if (tipEl && !document.querySelector(".tip-global")) {
+        const tipDiv = document.createElement("div");
+        tipDiv.className = "tip tip-global";
+        const field = DEDUCTION_FIELDS.find(f => f.key === state.showTip);
+        tipDiv.innerText = field ? field.tip : "";
+        tipEl.parentElement.style.position = "relative";
+        tipEl.parentElement.appendChild(tipDiv);
+        setTimeout(() => tipDiv.remove(), 1500);
+      }
+    }
+  }
+
+  // initial render
+  render();
+</script>
+</body>
+</html>
